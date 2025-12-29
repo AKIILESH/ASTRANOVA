@@ -1,12 +1,11 @@
-import { useState } from "react";
-import { EventHeader } from "./EventHeader.tsx";
-import { DaySelector } from "./DaySelector.tsx";
-import { CategoryTabs } from "./CategoryTabs.tsx";
-import { EventGrid } from "./EventGrid.tsx";
-import { eventsData } from "./eventsData.ts";
+import { useState, useMemo } from "react";
+import { EventHeader } from "./EventHeader";
+import { UnifiedFilters } from "./UnifiedFilters";
+import { EventGrid } from "./EventGrid";
+import { eventsData } from "./eventsData";
 
-export type Day = "day1" | "day2";
-export type Category = "flagship" | "technical" | "non-technical" | "games";
+export type Day = "all" | "day1" | "day2";
+export type Category = "all" | "flagship" | "technical" | "non-technical" | "games";
 
 const styles = `
   @keyframes float {
@@ -21,17 +20,66 @@ const styles = `
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  @keyframes border-dance {
-    0%, 100% { border-color: rgba(180, 83, 9, 0.2); }
-    50% { border-color: rgba(234, 88, 12, 0.4); }
-  }
 `;
 
 const EventPage = () => {
-  const [selectedDay, setSelectedDay] = useState<Day>("day1");
-  const [selectedCategory, setSelectedCategory] = useState<Category>("flagship");
+  // Default to "all" to show all events
+  const [selectedDay, setSelectedDay] = useState<Day>("all");
+  const [selectedCategory, setSelectedCategory] = useState<Category>("all");
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const currentEvents = eventsData[selectedDay][selectedCategory] || [];
+  // Filter events based on all criteria
+  const currentEvents = useMemo(() => {
+    let events = [];
+    
+    // If "all" is selected for day, combine events from both days
+    if (selectedDay === "all") {
+      const day1Events = Object.values(eventsData.day1 || {}).flat();
+      const day2Events = Object.values(eventsData.day2 || {}).flat();
+      events = [...day1Events, ...day2Events];
+    } else {
+      // If specific day is selected, get events for that day
+      const dayEvents = eventsData[selectedDay];
+      
+      // If "all" is selected for category, combine all categories
+      if (selectedCategory === "all") {
+        events = Object.values(dayEvents).flat();
+      } else {
+        events = dayEvents[selectedCategory] || [];
+      }
+    }
+    
+    // Apply search filter if there's a search query
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase().trim();
+      return events.filter(event => 
+        event.name.toLowerCase().includes(query) ||
+        (event.description && event.description.toLowerCase().includes(query))
+      );
+    }
+    
+    return events;
+  }, [selectedDay, selectedCategory, searchQuery]);
+
+  // Show all events (reset all filters)
+  const showAllEvents = () => {
+    setSelectedDay("all");
+    setSelectedCategory("all");
+    setSearchQuery("");
+  };
+
+  // Clear specific filters
+  const clearDayFilter = () => {
+    setSelectedDay("all");
+  };
+
+  const clearCategoryFilter = () => {
+    setSelectedCategory("all");
+  };
+
+  const clearSearchFilter = () => {
+    setSearchQuery("");
+  };
 
   return (
     <>
@@ -41,12 +89,13 @@ const EventPage = () => {
           minHeight: '100vh',
           overflow: 'hidden',
           position: 'relative',
-          background: 'linear-gradient(145deg, #f5f0e6 0%, #ede4d3 50%, #f8f4ec 100%)',
+          backgroundColor: 'var(--color-background)',
+          background: 'linear-gradient(145deg, var(--color-background) 0%, var(--color-background-alt) 50%, var(--color-surface) 100%)',
         }}
       >
         {/* Animated background elements */}
         <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
-          {/* Warm terracotta orb */}
+          {/* Primary color orb */}
           <div 
             style={{
               position: 'absolute',
@@ -54,13 +103,14 @@ const EventPage = () => {
               left: '15%',
               width: 'min(350px, 50vw)',
               height: 'min(350px, 50vw)',
-              background: 'radial-gradient(circle, rgba(234, 88, 12, 0.12) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, var(--color-primary) 0%, transparent 70%)',
+              opacity: '0.12',
               borderRadius: '50%',
               filter: 'blur(60px)',
               animation: 'float 8s ease-in-out infinite',
             }}
           />
-          {/* Brown accent orb */}
+          {/* Secondary color orb */}
           <div 
             style={{
               position: 'absolute',
@@ -68,13 +118,14 @@ const EventPage = () => {
               right: '10%',
               width: 'min(300px, 45vw)',
               height: 'min(300px, 45vw)',
-              background: 'radial-gradient(circle, rgba(120, 53, 15, 0.1) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, var(--color-secondary) 0%, transparent 70%)',
+              opacity: '0.1',
               borderRadius: '50%',
               filter: 'blur(80px)',
               animation: 'float 10s ease-in-out infinite 2s',
             }}
           />
-          {/* Subtle golden accent */}
+          {/* Accent color orb */}
           <div 
             style={{
               position: 'absolute',
@@ -82,7 +133,8 @@ const EventPage = () => {
               right: '5%',
               width: 'min(180px, 30vw)',
               height: 'min(180px, 30vw)',
-              background: 'radial-gradient(circle, rgba(217, 119, 6, 0.1) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, var(--color-accent) 0%, transparent 70%)',
+              opacity: '0.1',
               borderRadius: '50%',
               filter: 'blur(40px)',
               animation: 'pulse-glow 6s ease-in-out infinite',
@@ -93,8 +145,9 @@ const EventPage = () => {
             style={{
               position: 'absolute',
               inset: 0,
-              backgroundImage: `radial-gradient(rgba(120, 53, 15, 0.03) 1px, transparent 1px)`,
+              backgroundImage: `radial-gradient(var(--color-text-muted) 1px, transparent 1px)`,
               backgroundSize: '30px 30px',
+              opacity: '0.03',
             }}
           />
         </div>
@@ -114,59 +167,19 @@ const EventPage = () => {
             <EventHeader />
           </div>
 
-          {/* Filters Section */}
-          <div 
-            style={{
-              background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.7) 100%)',
-              backdropFilter: 'blur(20px)',
-              WebkitBackdropFilter: 'blur(20px)',
-              border: '1px solid rgba(180, 83, 9, 0.15)',
-              borderRadius: 'clamp(16px, 3vw, 24px)',
-              padding: 'clamp(16px, 4vw, 32px)',
-              marginBottom: 'clamp(24px, 5vw, 40px)',
-              boxShadow: '0 10px 40px rgba(120, 53, 15, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
-              animation: 'fade-in 0.8s ease-out 0.2s backwards, border-dance 4s ease-in-out infinite',
-            }}
-          >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(16px, 3vw, 24px)' }}>
-              {/* Day Selector */}
-              <div>
-                <h3 
-                  style={{
-                    fontSize: 'clamp(10px, 1.5vw, 12px)',
-                    fontWeight: 700,
-                    color: '#b45309',
-                    textTransform: 'uppercase',
-                    letterSpacing: '2px',
-                    marginBottom: '12px',
-                  }}
-                >
-                  ✦ Select Day
-                </h3>
-                <DaySelector selectedDay={selectedDay} onDayChange={setSelectedDay} />
-              </div>
-
-              {/* Category Tabs */}
-              <div style={{ borderTop: '1px solid rgba(180, 83, 9, 0.12)', paddingTop: 'clamp(16px, 3vw, 24px)' }}>
-                <h3 
-                  style={{
-                    fontSize: 'clamp(10px, 1.5vw, 12px)',
-                    fontWeight: 700,
-                    color: '#92400e',
-                    textTransform: 'uppercase',
-                    letterSpacing: '2px',
-                    marginBottom: '12px',
-                  }}
-                >
-                  ✦ Event Category
-                </h3>
-                <CategoryTabs 
-                  selectedCategory={selectedCategory} 
-                  onCategoryChange={setSelectedCategory} 
-                />
-              </div>
-            </div>
-          </div>
+          {/* Unified Filters Section */}
+          <UnifiedFilters
+            selectedDay={selectedDay}
+            selectedCategory={selectedCategory}
+            onDayChange={setSelectedDay}
+            onCategoryChange={setSelectedCategory}
+            onSearchChange={setSearchQuery}
+            searchQuery={searchQuery}
+            showAllEvents={showAllEvents}
+            clearDayFilter={clearDayFilter}
+            clearCategoryFilter={clearCategoryFilter}
+            clearSearchFilter={clearSearchFilter}
+          />
 
           {/* Events Grid Section */}
           <div style={{ marginBottom: 'clamp(32px, 6vw, 48px)' }}>
@@ -184,7 +197,7 @@ const EventPage = () => {
                 style={{
                   fontSize: 'clamp(1.5rem, 5vw, 2.5rem)',
                   fontWeight: 900,
-                  background: 'linear-gradient(135deg, #78350f 0%, #b45309 50%, #ea580c 100%)',
+                  background: 'linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 50%, var(--color-accent) 100%)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
@@ -195,19 +208,19 @@ const EventPage = () => {
               <span 
                 style={{
                   marginLeft: 'auto',
-                  color: '#78350f',
+                  color: 'var(--color-text)',
                   fontWeight: 600,
                   fontSize: 'clamp(0.8rem, 2vw, 1rem)',
                   padding: '6px 16px',
-                  background: 'rgba(180, 83, 9, 0.1)',
+                  backgroundColor: 'var(--color-background-alt)',
                   borderRadius: '20px',
-                  border: '1px solid rgba(180, 83, 9, 0.2)',
+                  border: '1px solid var(--color-border)',
                 }}
               >
-                {currentEvents.length} events
+                {currentEvents.length} {currentEvents.length === 1 ? 'event' : 'events'}
               </span>
             </div>
-            <EventGrid events={currentEvents} category={selectedCategory} />
+            <EventGrid events={currentEvents} />
           </div>
         </div>
       </div>

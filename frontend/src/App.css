@@ -1,7 +1,11 @@
 .App {
   text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
+/* Keep your existing styles */
 .App-logo {
   height: 40vmin;
   pointer-events: none;

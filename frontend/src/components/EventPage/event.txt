@@ -1,0 +1,317 @@
+  {
+        name: "RAPID CODING",
+        description: "Fast-paced coding competition",
+        detailedDescription: "A high-intensity coding challenge where participants solve algorithmic problems against the clock. Test your coding speed, accuracy, and problem-solving skills in this thrilling competition.",
+        date: "January 23, 2026",
+        price: 0,
+        venue: "IT 443",
+        teamSize: "1-2 Members",
+        duration: "2 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        rules: [
+          "Participants must bring their own laptops",
+          "Internet access will be provided",
+          "No external code libraries allowed",
+          "Judges' decision is final"
+        ],
+        prizes: {
+          first: "₹5,000",
+          second: "₹3,000",
+          third: "₹1,500",
+          others: ["Participation certificates for all"]
+        },
+        contact: {
+          email: "coding@astranova.com",
+          coordinator: "John Doe",
+          phone: "+91 98765 43210"
+        },
+        requirements: ["Laptop", "Basic programming knowledge"]
+      },
+      {
+        name: "TECHNICAL QUIZ",
+        description: "Test your technical knowledge",
+        detailedDescription: "A comprehensive quiz covering various technical domains including programming, algorithms, data structures, and computer science fundamentals.",
+        date: "January 23, 2026",
+        price: 50,
+        venue: "AUDITORIUM",
+        teamSize: "2 Members",
+        duration: "1.5 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹3,000",
+          second: "₹2,000",
+          third: "₹1,000"
+        }
+      },
+      {
+        name: "PAPER PRESENTATION",
+        description: "Showcase innovative scientific ideas",
+        detailedDescription: "Present your research papers and innovative ideas to a panel of experts. Open to all domains of engineering and technology.",
+        date: "January 23, 2026",
+        price: 100,
+        venue: "MULTIPLE VENUES",
+        teamSize: "1-3 Members",
+        duration: "3 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1589256469067-ea99122bbdc4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹6,000",
+          second: "₹4,000",
+          third: "₹2,000"
+        }
+      },
+      {
+        name: "LOGIC & PUZZLE CODING",
+        description: "Put your brain to test with code puzzles",
+        detailedDescription: "Solve complex logic puzzles through coding. A perfect blend of logical thinking and programming skills.",
+        date: "January 23, 2026",
+        price: 50,
+        venue: "TECH_HUB",
+        teamSize: "Individual",
+        duration: "2 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1551033406-611cf9a28f67?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹4,000",
+          second: "₹2,500",
+          third: "₹1,500"
+        }
+      },
+      {
+        name: "BLIND CODING",
+        description: "Believe your instincts not your senses",
+        detailedDescription: "Code without seeing the output! A unique challenge that tests your coding instincts and accuracy.",
+        date: "January 23, 2026",
+        price: 30,
+        venue: "IT LAB",
+        teamSize: "Individual",
+        duration: "1.5 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1610986602722-8d3a8c9c8e0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹3,500",
+          second: "₹2,000",
+          third: "₹1,000"
+        }
+      }
+
+
+        {
+        name: "ANIME QUIZ",
+        description: "Prove you are a die hard fan!",
+        detailedDescription: "Calling all anime enthusiasts! Test your knowledge of popular anime series, characters, and storylines. From Naruto to One Piece, show us what you know!",
+        date: "January 23, 2026",
+        price: 30,
+        venue: "IT 444",
+        teamSize: "Individual",
+        duration: "1 Hour",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹2,000",
+          second: "₹1,000",
+          third: "Goodie Bag"
+        }
+      },
+      {
+        name: "SQUID GAME",
+        description: "Indulge in Fun and Frolic",
+        detailedDescription: "Experience the thrill of popular games from the hit series. Safe, fun-filled challenges that test your strategy and teamwork.",
+        date: "January 23, 2026",
+        price: 100,
+        venue: "IT 207",
+        teamSize: "4-6 Members",
+        duration: "3 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹4,000",
+          second: "₹2,500"
+        }
+      }
+
+        {
+        name: "CARROM",
+        description: "Are you really the carrom king?",
+        detailedDescription: "Traditional carrom competition with modern twists. Singles and doubles categories available. Show off your finger-flicking skills!",
+        date: "January 23, 2026",
+        price: 50,
+        venue: "RECREATION HALL",
+        teamSize: "1-2 Members",
+        duration: "2 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1595435934247-5d33b7e5c0e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹2,500",
+          second: "₹1,500",
+          third: "₹500"
+        }
+      },
+      {
+        name: "IPL AUCTION",
+        description: "Build your own team and win the game",
+        detailedDescription: "Experience the thrill of an IPL-style auction. Strategize, bid, and build your dream cricket team. May the best manager win!",
+        date: "January 23, 2026",
+        price: 100,
+        venue: "LBCH",
+        teamSize: "Individual",
+        duration: "2.5 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1595435934247-5d33b7e5c0e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹3,000",
+          second: "₹2,000"
+        }
+      }
+
+
+            {
+        name: "CODE GOLF",
+        description: "Write the shortest code possible",
+        detailedDescription: "A unique competition where participants write solutions using the fewest characters possible. Efficiency and creativity are key!",
+        date: "January 24, 2026",
+        price: 50,
+        venue: "IT 442",
+        teamSize: "Individual",
+        duration: "1.5 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹2,500",
+          second: "₹1,500"
+        }
+      },
+      {
+        name: "RELAY CODING",
+        description: "Team coding relay challenge",
+        detailedDescription: "Team members take turns coding sequentially. Communication and coordination are crucial in this fast-paced competition.",
+        date: "January 24, 2026",
+        price: 200,
+        venue: "IT LAB",
+        teamSize: "3-4 Members",
+        duration: "2 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹4,000",
+          second: "₹2,500"
+        }
+      },
+      {
+        name: "CODE HUNT",
+        description: "Treasure hunt with coding challenges",
+        detailedDescription: "Navigate through campus while solving coding puzzles at each checkpoint. The fastest team wins!",
+        date: "January 24, 2026",
+        price: 150,
+        venue: "IT 215",
+        teamSize: "2-3 Members",
+        duration: "3 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹5,000",
+          second: "₹3,000",
+          third: "₹2,000"
+        }
+      },
+      {
+        name: "SEMINAR",
+        description: "Learn Something new with our Experts",
+        detailedDescription: "Interactive sessions with industry experts on cutting-edge technologies and career guidance.",
+        date: "January 24, 2026",
+        price: 0,
+        venue: "IT 213",
+        teamSize: "Individual",
+        duration: "2 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          others: ["Certificates of Participation"]
+        }
+      },
+      {
+        name: "WORKSHOP",
+        description: "Hands-on learning experience",
+        detailedDescription: "Practical workshops on emerging technologies conducted by industry professionals.",
+        date: "January 24, 2026",
+        price: 100,
+        venue: "IT 444",
+        teamSize: "Individual",
+        duration: "3 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          others: ["Workshop Completion Certificates"]
+        }
+      }
+
+
+      {
+        name: "MOVIES MANIA",
+        description: "Prove you are a hardcore cine fan",
+        detailedDescription: "Movie trivia, scene recognition, and character identification. From Hollywood to Bollywood, test your film knowledge.",
+        date: "January 24, 2026",
+        price: 50,
+        venue: "IT 444",
+        teamSize: "2 Members",
+        duration: "1.5 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1489599809516-9827b6d1cf13?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹2,000",
+          second: "₹1,000"
+        }
+      },
+      {
+        name: "ESCAPE ROOM",
+        description: "Are you Sherlock Holmes",
+        detailedDescription: "Solve puzzles, find clues, and escape the room within the time limit. Teamwork and logical thinking required.",
+        date: "January 24, 2026",
+        price: 200,
+        venue: "PUZZLE ROOM",
+        teamSize: "4-6 Members",
+        duration: "1 Hour",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹3,000",
+          second: "₹2,000"
+        }
+      },
+      {
+        name: "TIK TIK TIK",
+        description: "The clock's ticking - can you answer all?",
+        detailedDescription: "Timed quiz with increasing difficulty levels. Speed and accuracy are key to winning.",
+        date: "January 24, 2026",
+        price: 30,
+        venue: "IT 443",
+        teamSize: "Individual",
+        duration: "1 Hour",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1589256469067-ea99122bbdc4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹2,500",
+          second: "₹1,500",
+          third: "₹500"
+        }
+      }
+
+         {
+        name: "TREASURE HUNT",
+        description: "Grab the Gold coin",
+        detailedDescription: "Campus-wide treasure hunt with clues and puzzles. Follow the trail, solve the mysteries, and find the treasure!",
+        date: "January 24, 2026",
+        price: 150,
+        venue: "CIT CAMPUS",
+        teamSize: "3-5 Members",
+        duration: "3 Hours",
+        registrationLink: "https://forms.gle/afQsMv2XHe1jTSQ88",
+        imageUrl: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        prizes: {
+          first: "₹5,000",
+          second: "₹3,000",
+          third: "₹1,500"
+        }
+      }

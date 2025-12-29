@@ -7,21 +7,49 @@ interface EventDisplayProps {
 }
 
 const EventDisplay: React.FC<EventDisplayProps> = ({ timeSlot, dayName }) => {
+  // Get color variables from CSS
+  const getColorVar = (varName: string, fallback: string) => {
+    return `var(${varName}, ${fallback})`;
+  };
+
+  // Get RGB values for shadows
+  const getRGBFromVar = (varName: string, fallback: string) => {
+    const value = getComputedStyle(document.documentElement)
+      .getPropertyValue(varName)
+      .trim();
+    return value || fallback;
+  };
+
+  const primaryRGB = getRGBFromVar('--color-primary-rgb', '220, 38, 38');
+  const accentRGB = getRGBFromVar('--color-accent-rgb', '139, 92, 246');
+  const secondaryRGB = getRGBFromVar('--color-secondary-rgb', '59, 130, 246');
+
   if (!timeSlot) {
     return (
       <div
         style={{
           padding: '24px',
           textAlign: 'center',
-          color: 'hsl(45, 10%, 55%)',
+          color: getColorVar('--color-text-muted', '#a8a29e'),
           fontFamily: 'Rajdhani, sans-serif',
           fontSize: '18px',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          alignItems: 'center',
         }}
       >
-        <p style={{ marginBottom: '8px', fontFamily: 'Orbitron, sans-serif', color: 'hsl(43, 74%, 49%)' }}>
+        <p style={{ 
+          marginBottom: '8px', 
+          fontFamily: 'Orbitron, sans-serif', 
+          color: getColorVar('--color-primary', '#dc2626'),
+          fontSize: '20px',
+          fontWeight: 600,
+        }}>
           {dayName}
         </p>
-        <p>Click on a time to view events</p>
+        <p style={{ opacity: 0.7 }}>Select a time to view events</p>
       </div>
     );
   }
@@ -31,6 +59,7 @@ const EventDisplay: React.FC<EventDisplayProps> = ({ timeSlot, dayName }) => {
       style={{
         padding: '20px',
         animation: 'fadeIn 0.3s ease-out',
+        height: '100%',
       }}
     >
       <style>
@@ -47,11 +76,11 @@ const EventDisplay: React.FC<EventDisplayProps> = ({ timeSlot, dayName }) => {
         style={{
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center',
+          justifyContent: 'space-between',
           gap: '16px',
           marginBottom: '20px',
           paddingBottom: '16px',
-          borderBottom: '1px solid hsl(43, 30%, 20%)',
+          borderBottom: `1px solid ${getColorVar('--color-border', '#374151')}`,
         }}
       >
         <div
@@ -59,8 +88,8 @@ const EventDisplay: React.FC<EventDisplayProps> = ({ timeSlot, dayName }) => {
             fontFamily: 'Orbitron, sans-serif',
             fontSize: '28px',
             fontWeight: 700,
-            color: 'hsl(43, 74%, 49%)',
-            textShadow: '0 0 20px hsl(43, 100%, 50%, 0.5)',
+            color: getColorVar('--color-primary', '#dc2626'),
+            textShadow: `0 0 20px rgba(${primaryRGB}, 0.5)`,
           }}
         >
           {timeSlot.displayTime}
@@ -68,12 +97,12 @@ const EventDisplay: React.FC<EventDisplayProps> = ({ timeSlot, dayName }) => {
         <div
           style={{
             padding: '4px 12px',
-            background: 'hsl(43, 74%, 49%, 0.15)',
+            background: `rgba(${primaryRGB}, 0.15)`,
             borderRadius: '20px',
             fontSize: '12px',
             fontWeight: 600,
-            color: 'hsl(43, 80%, 65%)',
-            border: '1px solid hsl(43, 74%, 49%, 0.3)',
+            color: getColorVar('--color-primary-light', '#ef4444'),
+            border: `1px solid rgba(${primaryRGB}, 0.3)`,
           }}
         >
           {dayName.split(' - ')[0]}
@@ -92,19 +121,23 @@ const EventDisplay: React.FC<EventDisplayProps> = ({ timeSlot, dayName }) => {
             key={event.id}
             style={{
               padding: '16px',
-              background: 'linear-gradient(135deg, hsl(0, 0%, 8%) 0%, hsl(0, 0%, 6%) 100%)',
+              background: `linear-gradient(
+                135deg, 
+                ${getColorVar('--color-surface', '#262626')} 0%, 
+                ${getColorVar('--color-background-alt', '#1e1e1e')} 100%
+              )`,
               borderRadius: '12px',
-              border: '1px solid hsl(43, 30%, 20%)',
+              border: `1px solid ${getColorVar('--color-border', '#374151')}`,
               transition: 'all 0.3s ease',
               animation: `fadeIn 0.3s ease-out ${index * 0.1}s both`,
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = 'hsl(43, 74%, 49%)';
-              e.currentTarget.style.boxShadow = '0 0 20px hsl(43, 74%, 49%, 0.2)';
+              e.currentTarget.style.borderColor = getColorVar('--color-primary', '#dc2626');
+              e.currentTarget.style.boxShadow = `0 0 20px rgba(${primaryRGB}, 0.2)`;
               e.currentTarget.style.transform = 'translateX(5px)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = 'hsl(43, 30%, 20%)';
+              e.currentTarget.style.borderColor = getColorVar('--color-border', '#374151');
               e.currentTarget.style.boxShadow = 'none';
               e.currentTarget.style.transform = 'translateX(0)';
             }}
@@ -116,11 +149,11 @@ const EventDisplay: React.FC<EventDisplayProps> = ({ timeSlot, dayName }) => {
                 padding: '2px 8px',
                 marginBottom: '8px',
                 background: event.type === 'technical' 
-                  ? 'hsl(200, 80%, 40%, 0.2)' 
-                  : 'hsl(340, 80%, 50%, 0.2)',
+                  ? `rgba(${secondaryRGB}, 0.2)` 
+                  : `rgba(${accentRGB}, 0.2)`,
                 color: event.type === 'technical' 
-                  ? 'hsl(200, 80%, 60%)' 
-                  : 'hsl(340, 80%, 70%)',
+                  ? getColorVar('--color-secondary', '#3b82f6')
+                  : getColorVar('--color-accent', '#8b5cf6'),
                 borderRadius: '4px',
                 fontSize: '10px',
                 fontWeight: 700,
@@ -137,7 +170,7 @@ const EventDisplay: React.FC<EventDisplayProps> = ({ timeSlot, dayName }) => {
                 fontFamily: 'Orbitron, sans-serif',
                 fontSize: '16px',
                 fontWeight: 600,
-                color: 'hsl(45, 30%, 90%)',
+                color: getColorVar('--color-text', '#f3f4f6'),
                 marginBottom: '6px',
               }}
             >
@@ -148,7 +181,7 @@ const EventDisplay: React.FC<EventDisplayProps> = ({ timeSlot, dayName }) => {
             <p
               style={{
                 fontSize: '14px',
-                color: 'hsl(45, 10%, 60%)',
+                color: getColorVar('--color-text-muted', '#a8a29e'),
                 marginBottom: '10px',
                 lineHeight: 1.4,
               }}
@@ -163,14 +196,15 @@ const EventDisplay: React.FC<EventDisplayProps> = ({ timeSlot, dayName }) => {
                 alignItems: 'center',
                 gap: '6px',
                 fontSize: '13px',
-                color: 'hsl(43, 74%, 49%)',
+                color: getColorVar('--color-primary', '#dc2626'),
               }}
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" 
+                stroke={getColorVar('--color-primary', '#dc2626')} strokeWidth="2">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                 <circle cx="12" cy="10" r="3"/>
               </svg>
-              {event.venue}
+              <span>{event.venue}</span>
             </div>
           </div>
         ))}

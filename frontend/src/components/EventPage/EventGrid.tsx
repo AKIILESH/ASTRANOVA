@@ -1,14 +1,36 @@
-import { EventCard } from "./EventCard.tsx";
-import { Category } from "./EventPage.tsx";
+import { EventCard } from "./EventCard";
+import { Category } from "./EventPage";
 
-export interface Event {
+// EventGrid.ts
+export type Event = {
   name: string;
-  description?: string;
-}
+  description: string;
+  date?: string;
+  category?: string;
+  price?: string;
+  venue?: string;
+  imageUrl?: string;
+  detailedDescription?: string;
+  rules?: string[];
+  teamSize?: string;
+  duration?: string;
+  prizes?: {
+    first?: string;
+    second?: string;
+    third?: string;
+    others?: string[];
+  };
+  contact?: {
+    email?: string;
+    phone?: string;
+    coordinator?: string;
+  };
+  requirements?: string[];
+  registrationLink?: string;
+};
 
 interface EventGridProps {
   events: Event[];
-  category: Category;
 }
 
 const styles = `
@@ -18,7 +40,22 @@ const styles = `
   }
 `;
 
-export const EventGrid = ({ events, category }: EventGridProps) => {
+// Helper function to convert string to valid Category type
+const getValidCategory = (category?: string): Category => {
+  const validCategories: Category[] = ["flagship", "technical", "non-technical", "games"];
+  
+  // "all" is a special category for filtering, not for individual events
+  // So we don't include it as a valid category for events
+  
+  if (category && validCategories.includes(category as Category)) {
+    return category as Category;
+  }
+  
+  // Default to "flagship" if category is invalid or undefined
+  return "flagship";
+};
+
+export const EventGrid = ({ events }: EventGridProps) => {
   if (events.length === 0) {
     return (
       <>
@@ -27,9 +64,9 @@ export const EventGrid = ({ events, category }: EventGridProps) => {
           style={{
             textAlign: 'center',
             padding: 'clamp(40px, 8vw, 60px) clamp(16px, 4vw, 20px)',
-            background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%)',
+            backgroundColor: 'var(--color-surface)',
             borderRadius: 'clamp(16px, 3vw, 24px)',
-            border: '1px solid rgba(120, 53, 15, 0.1)',
+            border: '1px solid var(--color-border)',
             animation: 'empty-pulse 3s ease-in-out infinite',
           }}
         >
@@ -38,18 +75,28 @@ export const EventGrid = ({ events, category }: EventGridProps) => {
               fontSize: 'clamp(2rem, 6vw, 3rem)',
               marginBottom: '16px',
               opacity: 0.6,
+              color: 'var(--color-text-muted)',
             }}
           >
             🎭
           </div>
           <p 
             style={{
-              color: '#78716c',
+              color: 'var(--color-text-secondary)',
               fontSize: 'clamp(0.9rem, 2.5vw, 1.1rem)',
               fontWeight: 500,
+              marginBottom: '8px',
             }}
           >
-            No events in this category
+            No events found
+          </p>
+          <p 
+            style={{
+              color: 'var(--color-text-muted)',
+              fontSize: 'clamp(0.8rem, 2vw, 0.95rem)',
+            }}
+          >
+            Try different filters or search terms
           </p>
         </div>
       </>
@@ -65,7 +112,12 @@ export const EventGrid = ({ events, category }: EventGridProps) => {
       }}
     >
       {events.map((event, index) => (
-        <EventCard key={event.name} event={event} index={index} category={category} />
+        <EventCard 
+          key={event.name} 
+          event={event} 
+          index={index} 
+          category={getValidCategory(event.category)} // Use the helper function
+        />
       ))}
     </div>
   );

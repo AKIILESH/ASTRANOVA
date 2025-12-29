@@ -1,5 +1,5 @@
 import React from 'react';
-import Gear from './Gear.tsx';
+import Gear from './Gear';
 
 const GearMechanism: React.FC = () => {
   return (
@@ -25,8 +25,8 @@ const GearMechanism: React.FC = () => {
         <Gear 
           size={180} 
           teeth={24} 
-          color="hsl(43, 74%, 35%)"
-          innerColor="hsl(0, 0%, 5%)"
+          color="var(--color-primary, #dc2626)"
+          innerColor="var(--color-background-alt, #1e1e1e)"
           holeSize={0.4}
         />
       </div>
@@ -43,8 +43,8 @@ const GearMechanism: React.FC = () => {
         <Gear 
           size={80} 
           teeth={12} 
-          color="hsl(30, 60%, 40%)"
-          innerColor="hsl(0, 0%, 5%)"
+          color="var(--color-accent, #8b5cf6)"
+          innerColor="var(--color-background-alt, #1e1e1e)"
           holeSize={0.35}
         />
       </div>
@@ -61,8 +61,8 @@ const GearMechanism: React.FC = () => {
         <Gear 
           size={100} 
           teeth={16} 
-          color="hsl(0, 0%, 60%)"
-          innerColor="hsl(0, 0%, 5%)"
+          color="var(--color-text-muted, #a8a29e)"
+          innerColor="var(--color-background-alt, #1e1e1e)"
           holeSize={0.3}
         />
       </div>
@@ -79,8 +79,8 @@ const GearMechanism: React.FC = () => {
         <Gear 
           size={120} 
           teeth={18} 
-          color="hsl(20, 70%, 45%)"
-          innerColor="hsl(0, 0%, 5%)"
+          color="var(--color-secondary, #3b82f6)"
+          innerColor="var(--color-background-alt, #1e1e1e)"
           holeSize={0.35}
         />
       </div>
@@ -97,8 +97,8 @@ const GearMechanism: React.FC = () => {
         <Gear 
           size={70} 
           teeth={10} 
-          color="hsl(43, 80%, 50%)"
-          innerColor="hsl(0, 0%, 5%)"
+          color="var(--color-primary-light, #ef4444)"
+          innerColor="var(--color-background-alt, #1e1e1e)"
           holeSize={0.4}
         />
       </div>
@@ -115,8 +115,8 @@ const GearMechanism: React.FC = () => {
         <Gear 
           size={50} 
           teeth={8} 
-          color="hsl(0, 0%, 50%)"
-          innerColor="hsl(0, 0%, 5%)"
+          color="var(--color-surface, #262626)"
+          innerColor="var(--color-background-alt, #1e1e1e)"
           holeSize={0.3}
         />
       </div>
@@ -132,8 +132,8 @@ const GearMechanism: React.FC = () => {
         <Gear 
           size={60} 
           teeth={10} 
-          color="hsl(30, 50%, 35%)"
-          innerColor="hsl(0, 0%, 5%)"
+          color="var(--color-border, #374151)"
+          innerColor="var(--color-background-alt, #1e1e1e)"
           holeSize={0.35}
         />
       </div>

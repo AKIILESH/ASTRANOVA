@@ -1,23 +1,32 @@
-import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import './App.css';
+// App.tsx
+import React, { useState, useEffect } from "react";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+import "./App.css";
 
 import Intro from "./Intropage/Intro.tsx";
-import Header from "./components/pageheader.tsx"; 
-import Footer from './components/footer.tsx';    
-import Contact from "./components/Contact.tsx";
-import EventPage from './components/EventPage/EventPage.tsx';
-import WatchClock from './components/Clock/WatchClock.tsx';
-import { CircuitTimeline } from './components/CircuitTimeline/CircuitTimeline.tsx';
-
+import About from "./components/About/About";
+import Header from "./components/pageheader";
+import Footer from "./components/footer.tsx";
+import Hackathon from "./components/Hackathon/Index";
+import { ContactUs } from "./components/Contact/Contact";
+import EventPage from "./components/EventPage/EventPage.tsx";
+import WatchClock from "./components/Clock/WatchClock.tsx";
+import SponsorsPage from "./components/Sponsors/index.tsx";
+import Index from "./components/Members/Index";
+import { CircuitTimeline } from "./components/CircuitTimeline/CircuitTimeline.tsx";
+import EventDetail from "./components/EventSolo/index";
+import PassesPage from "./components/Passes";
 function App() {
   const [showIntro, setShowIntro] = useState(true);
 
-  // Check if user is directly accessing a route other than home
   useEffect(() => {
     const path = window.location.pathname;
-    // If user is directly accessing /contact, skip intro
-    if (path === '/contact' || path === '/registration' || path === '/events' || path === '/CircuitTimeline' || path === '/clock') {
+    if (path !== "/") {
       setShowIntro(false);
     }
   }, []);
@@ -26,25 +35,40 @@ function App() {
     setShowIntro(false);
   };
 
-  // Keep Router mounted always so navigation works while Intro is visible
   return (
     <Router>
       <div className="App">
-        {/* Show Intro overlay when needed */}
-        {showIntro && <Intro onComplete={handleIntroComplete} />}
+        <Header />
 
-        <Header useRouterLinks={true} />
-        
-        <Routes>
-          <Route path="/" element={<EventPage />} />
-          <Route path="/events" element={<EventPage />} />
-          <Route path="/CircuitTimeline" element={<CircuitTimeline />} />
-          <Route path="/clock" element={<WatchClock />} />
-          <Route path="/contact" element={<Contact />} /> 
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <main className="flex-grow">
+          <Routes>
+            <Route
+              path="/"
+              element={
+                showIntro ? (
+                  <Intro onComplete={handleIntroComplete} />
+                ) : (
+                  <EventPage />
+                )
+              }
+            />
+            <Route path="/events" element={<EventPage />} />
+            <Route path="/event/:eventId" element={<EventDetail />} /> {/* Add this route */}
+            <Route path="/CircuitTimeline" element={<CircuitTimeline />} />
+            <Route path="/clock" element={<WatchClock />} />
+            <Route path="/contact" element={<ContactUs />} />
+            <Route path="/sponsors" element={<SponsorsPage />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/members" element={<Index />} />
+            <Route path="/hackathon" element={<Hackathon />} />
+                        <Route path="/passes" element={<PassesPage />} />
 
-              <Footer />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+
+        <Footer />
       </div>
     </Router>
   );

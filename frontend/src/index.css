@@ -6,29 +6,29 @@
 /* --- Custom Tailwind CSS Variables --- */
 @layer base {
   :root {
-    /* Light Mode - Orange & Beige Palette */
-    --color-primary: #f97316; /* Orange-500 */
-    --color-primary-light: #fb923c; /* Orange-400 */
-    --color-primary-dark: #ea580c; /* Orange-600 */
+    /* Light Mode - Blue Palette Only */
+    --color-primary: #3b82f6; /* Blue-500 */
+    --color-primary-light: #60a5fa; /* Blue-400 */
+    --color-primary-dark: #2563eb; /* Blue-600 */
     
-    --color-secondary: #d97706; /* Amber-600 */
-    --color-secondary-light: #fbbf24; /* Amber-400 */
-    --color-secondary-dark: #b45309; /* Amber-700 */
+    --color-secondary: #1d4ed8; /* Blue-700 */
+    --color-secondary-light: #3b82f6; /* Blue-500 */
+    --color-secondary-dark: #1e40af; /* Blue-800 */
     
-    --color-accent: #f75555; /* Purple-500 */
-    --color-accent-light: #fc8484; /* Purple-400 */
-    --color-accent-dark: #ea3333; /* Purple-600 */
+    --color-accent: #8b5cf6; /* Violet-500 */
+    --color-accent-light: #a78bfa; /* Violet-400 */
+    --color-accent-dark: #7c3aed; /* Violet-600 */
     
-    --color-background: #fffbeb; /* Amber-50 */
-    --color-background-alt: #fef3c7; /* Amber-100 */
+    --color-background: #eff6ff; /* Blue-50 */
+    --color-background-alt: #dbeafe; /* Blue-100 */
     --color-surface: #ffffff;
     
     --color-text: #1f2937; /* Gray-800 */
-    --color-text-secondary: #6b7280; /* Gray-500 */
-    --color-text-muted: #9ca3af; /* Gray-400 */
+    --color-text-secondary: #4b5563; /* Gray-600 */
+    --color-text-muted: #6b7280; /* Gray-500 */
     
-    --color-border: #fed7aa; /* Orange-200 */
-    --color-border-light: #fde68a; /* Amber-200 */
+    --color-border: #bfdbfe; /* Blue-200 */
+    --color-border-light: #93c5fd; /* Blue-300 */
 
     --radius-sm: 8px;
     --radius-md: 12px;
@@ -37,32 +37,31 @@
   }
 
   [data-theme="dark"] {
-    /* Dark Mode - Deep Blue & Purple Palette */
-    --color-primary: #3b82f6; /* Blue-500 */
-    --color-primary-light: #60a5fa; /* Blue-400 */
-    --color-primary-dark: #2563eb; /* Blue-600 */
+    /* Dark Mode - Black & Red Palette */
+    --color-primary: #ef4444; /* Red-500 */
+    --color-primary-light: #f87171; /* Red-400 */
+    --color-primary-dark: #dc2626; /* Red-600 */
     
-    --color-secondary: #8b5cf6; /* Violet-500 */
-    --color-secondary-light: #a78bfa; /* Violet-400 */
-    --color-secondary-dark: #7c3aed; /* Violet-600 */
+    --color-secondary: #dc2626; /* Red-600 */
+    --color-secondary-light: #ef4444; /* Red-500 */
+    --color-secondary-dark: #b91c1c; /* Red-700 */
     
-    --color-accent: #06b6d4; /* Cyan-500 */
-    --color-accent-light: #22d3ee; /* Cyan-400 */
-    --color-accent-dark: #0891b2; /* Cyan-600 */
+    --color-accent: #f97316; /* Orange-500 */
+    --color-accent-light: #fb923c; /* Orange-400 */
+    --color-accent-dark: #ea580c; /* Orange-600 */
     
-    --color-background: #0f172a; /* Slate-900 */
-    --color-background-alt: #1e293b; /* Slate-800 */
-    --color-surface: #1e293b; /* Slate-800 */
+    --color-background: #000000; /* Pure Black */
+    --color-background-alt: #0a0a0a; /* Near Black */
+    --color-surface: #171717; /* Neutral-900 */
     
-    --color-text: #f1f5f9; /* Slate-100 */
-    --color-text-secondary: #cbd5e1; /* Slate-300 */
-    --color-text-muted: #94a3b8; /* Slate-400 */
+    --color-text: #fafafa; /* Neutral-50 */
+    --color-text-secondary: #d4d4d4; /* Neutral-300 */
+    --color-text-muted: #737373; /* Neutral-500 */
     
-    --color-border: #334155; /* Slate-700 */
-    --color-border-light: #475569; /* Slate-600 */
+    --color-border: #262626; /* Neutral-800 */
+    --color-border-light: #404040; /* Neutral-700 */
   }
 }
-
 /* --- Your existing styles --- */
 body {
   margin: 0;
